@@ -78,7 +78,7 @@ body {
   pointer-events: none;
   z-index: 9998;
   transform: translate(-50%, -50%);
-  transition: transform 0.18s ease, width 0.3s, height 0.3s, border-color 0.3s;
+  transition: transform 0.18s ease, width 0.3s, height 0.3s, border-color 0.3s, opacity 0.25s;
 }
 
 body:has(a:hover) #cursor { width: 16px; height: 16px; }
@@ -389,15 +389,24 @@ section {
 
 .about-body strong { color: var(--cream); font-weight: 400; }
 
+.about-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 48px;
+}
+
 .about-photo {
   width: 100%;
-  max-width: 420px;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: center top;
   border-radius: 6px;
-  margin-top: 48px;
   display: block;
+}
+
+.about-photo:last-child {
+  margin-top: 32px;
 }
 
 .about-stats {
@@ -1277,7 +1286,8 @@ section:not(#hero).s-in::after { width: 100%; }
   #about { gap: 32px; }
   .about-headline { font-size: clamp(32px, 9vw, 48px); }
   .about-body { font-size: 15px; }
-  .about-photo { max-width: 100%; margin-top: 32px; }
+  .about-photos { margin-top: 32px; gap: 10px; }
+  .about-photo:last-child { margin-top: 16px; }
 
   .services-header { gap: 16px; }
   .services-headline { font-size: clamp(28px, 8vw, 42px); }
@@ -1378,7 +1388,10 @@ section:not(#hero).s-in::after { width: 100%; }
     <h2 id="about-heading" class="about-headline">
       Your vision.<br><em>Our craft.</em>
     </h2>
-    <img src="images/cobe.jpg" alt="Cobe Cokas, co-founder of Cobalt Designs" class="about-photo">
+    <div class="about-photos">
+      <img src="images/cobe.JPG" alt="Cobe Cokas, co-founder of Cobalt Designs" class="about-photo">
+      <img src="images/kai.jpg" alt="Kai Cokas, co-founder of Cobalt Designs" class="about-photo">
+    </div>
   </div>
   <div class="about-right s-child">
     <p class="about-body">
@@ -1543,8 +1556,11 @@ section:not(#hero).s-in::after { width: 100%; }
 // ── Mouse state ───────────────────────────────────────
 let mx = -9999, my = -9999;
 let rx = 0, ry = 0;
+let mouseInPage = false;
 
-document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+document.addEventListener('mousemove', e => { mouseInPage = true; mx = e.clientX; my = e.clientY; });
+document.documentElement.addEventListener('mouseleave', e => { if (!e.relatedTarget) mouseInPage = false; });
+document.documentElement.addEventListener('mouseenter', () => { mouseInPage = true; });
 
 // ── Custom cursor ─────────────────────────────────────
 const cursor = document.getElementById('cursor');
@@ -1555,8 +1571,10 @@ const ring   = document.getElementById('cursor-ring');
   cursor.style.top  = my + 'px';
   rx += (mx - rx) * 0.1;
   ry += (my - ry) * 0.1;
-  ring.style.left = rx + 'px';
-  ring.style.top  = ry + 'px';
+  ring.style.left    = rx + 'px';
+  ring.style.top     = ry + 'px';
+  ring.style.opacity   = mouseInPage ? '1' : '0';
+  cursor.style.opacity = mouseInPage ? '1' : '0';
   requestAnimationFrame(animCursor);
 })();
 
