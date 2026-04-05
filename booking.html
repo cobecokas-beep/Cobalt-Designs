@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start a Project — Cobalt Designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300;1,9..144,700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:   #080807;
+  --off:     #0e0e0c;
+  --cream:   #f0ece3;
+  --warm:    #e8e0d0;
+  --muted:   #7a7568;
+  --gold:    #c9a96e;
+  --gold-lt: #e8c98a;
+  --border:  rgba(240,236,227,0.08);
+  --serif:   'Fraunces', Georgia, serif;
+  --mono:    'DM Mono', monospace;
+}
+
+html { scroll-behavior: smooth; cursor: none; }
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: var(--serif);
+  font-weight: 300;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* ── Skip link ─────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  top: -100%; left: 16px;
+  z-index: 99999;
+  padding: 12px 20px;
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 16px; }
+
+/* ── Cursor ────────────────────────────────────────── */
+#cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+}
+#cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,169,110,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, border-color 0.3s;
+}
+
+/* ── Focus ─────────────────────────────────────────── */
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+:focus-visible, :focus-visible * { cursor: auto !important; }
+
+/* ── Nav ───────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 48px;
+  background: rgba(8,8,7,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--cream);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--gold); }
+
+.nav-back {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+  cursor: none;
+}
+.nav-back:hover { color: var(--cream); }
+.nav-back::before { content: '← '; }
+
+/* ── Page layout ───────────────────────────────────── */
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* ── Left panel ────────────────────────────────────── */
+.left-panel {
+  padding: 160px 64px 80px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.left-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+}
+
+.left-headline {
+  font-size: clamp(42px, 4vw, 72px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 32px;
+}
+
+.left-headline em {
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 300;
+}
+
+.left-body {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--warm);
+  max-width: 380px;
+  margin-bottom: 48px;
+}
+
+.left-body strong { color: var(--cream); font-weight: 400; }
+
+.tier-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tier-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: rgba(240,236,227,0.02);
+}
+
+.tier-card.featured {
+  border-color: var(--gold);
+  background: rgba(201,169,110,0.05);
+}
+
+.tier-name {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.tier-detail {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.tier-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: var(--gold);
+  color: var(--black);
+  font-weight: 500;
+}
+
+.tier-badge.standard { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+
+/* ── Right panel (form) ────────────────────────────── */
+.right-panel {
+  padding: 140px 64px 80px;
+  overflow-y: auto;
+}
+
+.form-heading {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 48px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.form-heading::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ── Form fields ───────────────────────────────────── */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field.full { grid-column: 1 / -1; }
+
+label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+label .optional {
+  color: var(--border);
+  margin-left: 6px;
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  background: rgba(240,236,227,0.04);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 14px 16px;
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 300;
+  transition: border-color 0.2s, background 0.2s;
+  outline: none;
+  width: 100%;
+  cursor: none;
+  -webkit-appearance: none;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+textarea::placeholder { color: var(--muted); font-style: italic; }
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--gold);
+  background: rgba(201,169,110,0.04);
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a7568' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+  cursor: none;
+}
+
+select option {
+  background: #17171c;
+  color: var(--cream);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.65;
+}
+
+/* ── Timeline selector ─────────────────────────────── */
+.timeline-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timeline-option {
+  position: relative;
+}
+
+.timeline-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0; height: 0;
+}
+
+.timeline-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: rgba(240,236,227,0.02);
+  cursor: none;
+  transition: border-color 0.2s, background 0.2s;
+  user-select: none;
+}
+
+.timeline-option input:checked + .timeline-label {
+  border-color: var(--gold);
+  background: rgba(201,169,110,0.06);
+}
+
+.timeline-option input:focus-visible + .timeline-label {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.timeline-label:hover { border-color: rgba(201,169,110,0.4); }
+
+.tl-left { display: flex; flex-direction: column; gap: 3px; }
+
+.tl-name {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.tl-desc {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.tl-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tl-badge.express  { background: var(--gold); color: var(--black); }
+.tl-badge.standard { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+.tl-badge.flexible { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+
+/* ── Divider ───────────────────────────────────────── */
+.form-divider {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: var(--border);
+  margin: 8px 0;
+}
+
+/* ── Submit ────────────────────────────────────────── */
+.form-submit {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.submit-note {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.btn-submit {
+  padding: 18px 48px;
+  background: var(--cream);
+  color: var(--black);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 2px;
+  cursor: none;
+  transition: background 0.2s, transform 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-submit:hover { background: var(--gold-lt); transform: translateY(-2px); }
+.btn-submit:active { transform: scale(0.97); }
+
+/* ── Success state ─────────────────────────────────── */
+#success-msg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: var(--black);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px;
+  animation: fadeIn 0.6s ease both;
+}
+
+#success-msg h3 {
+  font-size: clamp(52px, 8vw, 100px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin-bottom: 24px;
+}
+
+#success-msg h3 em { font-style: italic; color: var(--gold); font-weight: 300; }
+
+#success-msg p {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── Error state ───────────────────────────────────── */
+.field-error {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #e05c5c;
+  display: none;
+}
+
+input.invalid, select.invalid, textarea.invalid {
+  border-color: #e05c5c !important;
+}
+
+/* ── Footer ────────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  color: var(--cream);
+}
+.footer-logo span { color: var(--gold); }
+
+.footer-center {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.footer-right {
+  display: flex;
+  gap: 28px;
+  justify-content: flex-end;
+}
+
+.footer-right a {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+  cursor: none;
+}
+.footer-right a:hover { color: var(--cream); }
+
+/* ── Reduced motion ────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── Responsive — tablet ────────────────────────────── */
+@media (max-width: 1024px) {
+  html { cursor: auto; }
+  #cursor, #cursor-ring { display: none; }
+
+  nav { padding: 18px 28px; }
+  main { grid-template-columns: 1fr; }
+
+  .left-panel {
+    position: static;
+    height: auto;
+    padding: 110px 28px 40px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .right-panel { padding: 40px 28px 80px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .field.full { grid-column: 1; }
+  .form-submit { flex-direction: column; align-items: stretch; gap: 16px; }
+  .btn-submit { width: 100%; text-align: center; }
+
+  footer { grid-template-columns: 1fr; text-align: center; gap: 16px; }
+  .footer-right { justify-content: center; }
+}
+
+/* ── Responsive — mobile ────────────────────────────── */
+@media (max-width: 640px) {
+  nav { padding: 14px 20px; }
+  .nav-logo { font-size: 14px; }
+  .nav-back { font-size: 10px; }
+
+  .left-panel { padding: 90px 20px 36px; }
+  .left-headline { font-size: clamp(36px, 10vw, 56px); }
+  .left-body { font-size: 15px; }
+
+  .right-panel { padding: 32px 20px 64px; }
+
+  input[type="text"],
+  input[type="email"],
+  select,
+  textarea { font-size: 16px; padding: 13px 14px; } /* 16px prevents iOS zoom */
+
+  .timeline-label { padding: 12px 14px; }
+  .tl-name { font-size: 10px; }
+  .tl-desc { font-size: 9px; }
+  .tl-badge { font-size: 8px; padding: 3px 8px; }
+
+  .btn-submit { padding: 16px; font-size: 11px; }
+
+  #success-msg h3 { font-size: clamp(36px, 10vw, 64px); }
+  #success-msg p  { font-size: 11px; }
+
+  footer { padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#booking-form">Skip to booking form</a>
+<div id="cursor" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+
+<nav aria-label="Main navigation">
+  <a href="index.html" class="nav-logo" aria-label="Cobalt Designs — home">Cobalt Designs<span aria-hidden="true">.</span></a>
+  <a href="index.html" class="nav-back" aria-label="Back to main site">Back to site</a>
+</nav>
+
+<main>
+  <!-- ── Left: info panel ── -->
+  <div class="left-panel" aria-hidden="false">
+    <div class="left-eyebrow">Start a Project</div>
+    <h1 class="left-headline">
+      Let's build<br>something<br><em>great.</em>
+    </h1>
+    <p class="left-body">
+      Fill out the form and we'll get back to you within a few hours. <strong>No commitment, no pressure</strong> — just a conversation about what you need.
+    </p>
+
+  </div>
+
+  <!-- ── Right: form ── -->
+  <div class="right-panel">
+    <div class="form-heading" aria-hidden="true">Project details</div>
+
+    <form
+      id="booking-form"
+      action="https://formspree.io/f/xnjogwrn"
+      method="POST"
+      novalidate
+      aria-label="Project booking form"
+    >
+      <div class="form-grid">
+
+        <!-- Name -->
+        <div class="field">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="John Smith" autocomplete="name" required aria-required="true">
+          <span class="field-error" id="name-error" role="alert">Please enter your name.</span>
+        </div>
+
+        <!-- Email -->
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email" required aria-required="true">
+          <span class="field-error" id="email-error" role="alert">Please enter a valid email.</span>
+        </div>
+
+        <!-- Business name -->
+        <div class="field full">
+          <label for="business">Business Name</label>
+          <input type="text" id="business" name="business" placeholder="Your Company LLC" autocomplete="organization" required aria-required="true">
+          <span class="field-error" id="business-error" role="alert">Please enter your business name.</span>
+        </div>
+
+        <!-- What they need -->
+        <div class="field full">
+          <label for="project">What Do You Need?</label>
+          <textarea id="project" name="project" placeholder="Tell us about your project — what type of site, what it should do, any examples you like..." required aria-required="true"></textarea>
+          <span class="field-error" id="project-error" role="alert">Please describe your project.</span>
+        </div>
+
+        <!-- Budget -->
+        <div class="field full">
+          <label for="budget">Budget Range</label>
+          <select id="budget" name="budget" required aria-required="true">
+            <option value="" disabled selected>Select a budget range</option>
+            <option value="under-500">Under $500</option>
+            <option value="500-1000">$500 – $1,000</option>
+            <option value="1000-2500">$1,000 – $2,500</option>
+            <option value="2500-5000">$2,500 – $5,000</option>
+            <option value="5000+">$5,000+</option>
+          </select>
+          <span class="field-error" id="budget-error" role="alert">Please select a budget range.</span>
+        </div>
+
+        <div class="form-divider" role="separator"></div>
+
+        <!-- Timeline (optional) -->
+        <div class="field full">
+          <label>Delivery Timeline <span class="optional">(optional)</span></label>
+          <div class="timeline-options" role="radiogroup" aria-label="Select a delivery timeline">
+
+            <div class="timeline-option">
+              <input type="radio" id="tl-express" name="timeline" value="Express — 1 day (Premium)">
+              <label class="timeline-label" for="tl-express">
+                <div class="tl-left">
+                  <span class="tl-name">Express</span>
+                  <span class="tl-desc">Delivered within 1 business day</span>
+                </div>
+                <span class="tl-badge express">Premium rate</span>
+              </label>
+            </div>
+
+            <div class="timeline-option">
+              <input type="radio" id="tl-standard" name="timeline" value="Standard — 2–4 days">
+              <label class="timeline-label" for="tl-standard">
+                <div class="tl-left">
+                  <span class="tl-name">Standard</span>
+                  <span class="tl-desc">Delivered in 2–4 business days</span>
+                </div>
+                <span class="tl-badge standard">Regular price</span>
+              </label>
+            </div>
+
+            <div class="timeline-option">
+              <input type="radio" id="tl-flexible" name="timeline" value="Flexible — no rush">
+              <label class="timeline-label" for="tl-flexible">
+                <div class="tl-left">
+                  <span class="tl-name">Flexible</span>
+                  <span class="tl-desc">No hard deadline — we'll plan together</span>
+                </div>
+                <span class="tl-badge flexible">Best value</span>
+              </label>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="form-divider" role="separator"></div>
+
+        <!-- Success message (hidden until submit) -->
+        <div id="success-msg" role="status" aria-live="polite">
+          <h3>We'll be in <em>touch.</em></h3>
+          <p>Thanks for reaching out — expect a reply from us within a few hours.</p>
+        </div>
+
+        <!-- Submit -->
+        <div class="form-submit">
+          <p class="submit-note">
+            We reply to every inquiry<br>within a few hours.
+          </p>
+          <button type="submit" class="btn-submit">Send Inquiry</button>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer role="contentinfo">
+  <a href="index.html" class="footer-logo" aria-label="Cobalt Designs — home">Cobalt Designs<span aria-hidden="true">.</span></a>
+  <div class="footer-center">© 2026 Cobalt Designs. All rights reserved.</div>
+  <div class="footer-right">
+    <a href="mailto:cobaltdesigners@gmail.com" aria-label="Email Cobalt Designs">cobaltdesigners@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+// ── Cursor ────────────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mx = -9999, my = -9999, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+(function animCursor() {
+  cursor.style.left = mx + 'px';
+  cursor.style.top  = my + 'px';
+  rx += (mx - rx) * 0.1;
+  ry += (my - ry) * 0.1;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animCursor);
+})();
+
+// ── Form validation + Formspree submit ───────────────
+const form = document.getElementById('booking-form');
+
+const required = [
+  { id: 'name',     errId: 'name-error' },
+  { id: 'email',    errId: 'email-error' },
+  { id: 'business', errId: 'business-error' },
+  { id: 'project',  errId: 'project-error' },
+  { id: 'budget',   errId: 'budget-error' },
+];
+
+function validateEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+function clearErrors() {
+  required.forEach(({ id, errId }) => {
+    document.getElementById(id).classList.remove('invalid');
+    document.getElementById(errId).style.display = 'none';
+  });
+}
+
+function validate() {
+  let ok = true;
+  required.forEach(({ id, errId }) => {
+    const el  = document.getElementById(id);
+    const err = document.getElementById(errId);
+    const val = el.value.trim();
+    let fail  = !val;
+    if (id === 'email' && val && !validateEmail(val)) fail = true;
+    if (fail) {
+      el.classList.add('invalid');
+      err.style.display = 'block';
+      ok = false;
+    }
+  });
+  return ok;
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  clearErrors();
+  if (!validate()) return;
+
+  const btn = form.querySelector('.btn-submit');
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (res.ok) {
+      const msg = document.getElementById('success-msg');
+      msg.style.display = 'flex';
+    } else {
+      btn.textContent = 'Send Inquiry';
+      btn.disabled = false;
+      alert('Something went wrong. Please email us directly at cobaltdesigners@gmail.com');
+    }
+  } catch {
+    btn.textContent = 'Send Inquiry';
+    btn.disabled = false;
+    alert('Something went wrong. Please email us directly at cobaltdesigners@gmail.com');
+  }
+});
+
+// Clear error state on input
+required.forEach(({ id, errId }) => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', () => {
+    el.classList.remove('invalid');
+    document.getElementById(errId).style.display = 'none';
+  });
+});
+</script>
+
+</body>
+</html>
